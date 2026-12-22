@@ -24,7 +24,7 @@
 					unsere Sonderkonditionen.
 				</p>
 				<a
-					href="/shop"
+					href="https://antik70.de/shop/"
 					class="mt-6 inline-flex items-center gap-2 rounded-xl bg-highlight px-5 py-3 font-semibold text-primary-DARK transition hover:bg-white focus:ring-2 focus:ring-highlight focus:ring-offset-2 focus:ring-offset-primary-DARK focus:outline-none"
 				>
 					Zum Online Shop
