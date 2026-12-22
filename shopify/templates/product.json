@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "a70-main-product",
+      "settings": {
+        "default_delivery": "Lieferzeit 1–2 Werktage",
+        "show_vde_badge": true
+      }
+    },
+    "related": {
+      "type": "a70-related-products",
+      "settings": {
+        "heading": "Empfohlenes Zubehör & Passende Leuchten",
+        "subheading": "Handverlesen aus unserem Online-Sortiment",
+        "products_to_show": 3
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

@@ -1,0 +1,63 @@
+{% comment %}
+  Antik70 Featured Collection Section
+  Displays detail-rich 3-column object-fit product cards via a70-product-card snippet
+{% endcomment %}
+{%- assign featured_col = collections[section.settings.collection] | default: collections.all -%}
+<section class="a70-section">
+  <div class="a70-section-head">
+    <div>
+      <h2 class="a70-section-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="a70-section-sub" style="margin-top:3px;">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+    {% if featured_col %}
+      <a href="{{ featured_col.url }}" class="a70-back-link">Alle Artikel ansehen &rarr;</a>
+    {% endif %}
+  </div>
+
+  <div class="a70-card-grid">
+    {% for prod in featured_col.products limit: section.settings.products_to_show %}
+      {% render 'a70-product-card', card_product: prod %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Antik70 Ausgewählte Stücke",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Ausgewählte Stücke aus dem Shop"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Unterzeile",
+      "default": "Restaurierte Einzelstücke & VDE-geprüfte Jugendstil-Leuchten"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Kollektion"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Anzahl Produkte",
+      "min": 3,
+      "max": 9,
+      "step": 3,
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Antik70 Ausgewählte Stücke"
+    }
+  ]
+}
+{% endschema %}

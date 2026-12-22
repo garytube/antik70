@@ -1,0 +1,63 @@
+<footer class="a70-footer">
+  <div class="a70-footer__grid">
+    <div>
+      <h3 class="a70-footer__heading">Antik70</h3>
+      <p class="a70-footer__text">
+        Seit 1991 Ihr Online-Fachhandel für ausgesuchte Jugendstil- &amp; Tiffany-Leuchten,
+        alte Lampengläser und ausgewählte Einzelstücke.
+      </p>
+      <p class="a70-footer__text" style="margin-bottom:4px;">
+        Beratung &amp; Anfragen per E-Mail:<br>
+        <a href="mailto:{{ settings.store_email | default: 'info@antik70.de' }}" style="color:#ffffff;text-decoration:underline;text-underline-offset:2px;">
+          {{ settings.store_email | default: 'info@antik70.de' }}
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h3 class="a70-footer__heading">Unser Sortiment</h3>
+      <ul class="a70-footer__list">
+        <li><a href="/collections/beleuchtung">Beleuchtung &amp; Zuglampen</a></li>
+        <li><a href="/collections/lampenglaeser">Lampengläser &amp; Ersatzschirme</a></li>
+        <li><a href="/collections/tiffany-leuchten">Tiffany-Leuchten</a></li>
+        <li><a href="/collections/antike-moebel">Antike Möbel</a></li>
+        <li><a href="/collections/raritaeten">Raritäten &amp; Einzelstücke</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="a70-footer__heading">Informationen</h3>
+      <ul class="a70-footer__list">
+        <li><a href="{{ settings.shipping_policy_url | default: '/policies/shipping-policy' }}">Zahlarten &amp; Versandkosten</a></li>
+        <li><a href="/policies/terms-of-service">Unsere AGB</a></li>
+        <li><a href="/policies/refund-policy">Widerrufsrecht</a></li>
+        <li><a href="/policies/privacy-policy">Datenschutz</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="a70-footer__heading">Service &amp; Kontakt</h3>
+      <ul class="a70-footer__list">
+        <li><a href="{{ settings.landing_page_url | default: 'https://antik70.de' }}">Landingpage &amp; Geschichte</a></li>
+        <li><a href="/pages/kontakt">Kontakt &amp; Beratung</a></li>
+        <li><a href="/policies/legal-notice">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="a70-footer__bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} Antik70 &middot; Alle Preise inkl. gesetzl. MwSt., zzgl. Versandkosten</span>
+    <div class="a70-payments" aria-label="Zahlungsweisen">
+      <span class="a70-payment-pill">PayPal</span>
+      <span class="a70-payment-pill">Vorkasse</span>
+      <span class="a70-payment-pill">Kreditkarte / Klarna</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Antik70 Footer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "hero": {
+      "type": "a70-home-hero",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "caption": "Jugendstil-Zuglampen & gewachste Weichholzmöbel"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "caption": "Handgefertigte Tiffany-Leuchten in warmen Farben"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "caption": "Restaurierte Einzelstücke & seltene Vitrinen"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2", "slide-3"],
+      "settings": {
+        "kicker": "Online-Fachhandel seit 1991 · Antiquitäten & Lichtkunst",
+        "heading": "Zeitlose Eleganz durch Antiquitäten, einzigartige Lampen & Möbelkunst.",
+        "intro_text": "<p>Antike Möbelstücke aus vielen Epochen erzählen ihre Geschichte vergangener Zeiten – egal ob Vertiko, Kommode, Vitrine, Schrank oder Sekretär, stets mit Liebe restauriert und bereit, Ihr Zuhause zu bereichern. Entdecken Sie unsere Welt aus VDE-geprüften Jugendstil- &amp; Tiffany-Leuchten, historischen Lampengläsern und ausgesuchten Einzelstücken.</p>",
+        "primary_label": "Entdecken Sie unsere Raritäten",
+        "primary_url": "/collections/raritaeten",
+        "secondary_label": "Zur Lampenwelt",
+        "secondary_url": "/collections/beleuchtung"
+      }
+    },
+    "assortment": {
+      "type": "a70-home-assortment",
+      "blocks": {
+        "cat-beleuchtung": {
+          "type": "category",
+          "settings": {
+            "badge": "VDE-geprüft",
+            "title": "Beleuchtung & Zuglampen",
+            "description": "Höhenverstellbare Jugendstil-Zuglampen, Pendel-, Wand-, Tisch- und Stehleuchten aus Messing – fachgerecht aufgearbeitet.",
+            "link_label": "Zu den Leuchten",
+            "url": "/collections/beleuchtung"
+          }
+        },
+        "cat-glaeser": {
+          "type": "category",
+          "settings": {
+            "badge": "Antik & Neu",
+            "title": "Alte & neue Lampengläser",
+            "description": "Ausgewählte alte Lampenschirme (teils über 100 Jahre alt) sowie Opal-, Schuster- und farbige Ersatzgläser für Ihre Gestelle.",
+            "link_label": "Lampengläser & Ersatzschirme",
+            "url": "/collections/lampenglaeser"
+          }
+        },
+        "cat-tiffany": {
+          "type": "category",
+          "settings": {
+            "badge": "Lichtkunst",
+            "title": "Tiffany-Leuchten",
+            "description": "Die Königsdisziplin der Lichtkunst: aufwendig gearbeitete Bleiglas-Schirme für Tisch, Decke, Wand und Boden.",
+            "link_label": "Zu den Tiffany-Leuchten",
+            "url": "/collections/tiffany-leuchten"
+          }
+        },
+        "cat-moebel": {
+          "type": "category",
+          "settings": {
+            "badge": "Einzelstücke",
+            "title": "Antike Möbel & Raritäten",
+            "description": "Liebevoll restaurierte Vertikos, Schränke & Vitrinen sowie Porzellan (Rosenthal, Hutschenreuther) und alte Uhren.",
+            "link_label": "Einzelstücke entdecken",
+            "url": "/collections/antike-moebel"
+          }
+        },
+        "srv-vde": {
+          "type": "service",
+          "settings": {
+            "kicker": "Restauration & Sicherheit",
+            "title": "VDE-geprüfte Lampen-Elektrifizierung",
+            "description": "Alle alten und antiken Lampen werden von uns aufgearbeitet und neu elektrifiziert. Bei stoffummantelten Kabeln verwenden wir verstärkte Spezialanfertigungen sowie ausschließlich neue, VDE-geprüfte Teile."
+          }
+        },
+        "srv-moebel": {
+          "type": "service",
+          "settings": {
+            "kicker": "Möbelkunst & Nachhaltigkeit",
+            "title": "Schellack, Antikwachs & CO₂-neutraler Versand",
+            "description": "Weichholz- und furnierte Möbel werden schonend geschliffen, mit Schellack grundiert und fein poliert. Versendet wird nachhaltig in recycelter Verpackung über CO₂-neutrale Versandpartner."
+          }
+        }
+      },
+      "block_order": [
+        "cat-beleuchtung",
+        "cat-glaeser",
+        "cat-tiffany",
+        "cat-moebel",
+        "srv-vde",
+        "srv-moebel"
+      ],
+      "settings": {
+        "heading": "Unser Sortiment & Leistungen",
+        "subheading": "Beleuchtung, historische Gläser, restaurierte Möbel & Einzelstücke"
+      }
+    },
+    "news": {
+      "type": "a70-home-news",
+      "blocks": {
+        "news-urlaub": {
+          "type": "hinweis",
+          "settings": {
+            "active": true,
+            "badge": "Urlaub & Versandhinweis",
+            "date_label": "14.07. – 02.08.2026",
+            "title": "Betriebsferien – Bestellungen werden 2× wöchentlich versendet",
+            "body": "<p>Unser Online-Shop bleibt durchgehend für Sie geöffnet. Während unserer Sommerpause bearbeiten und versenden wir eingehende Bestellungen zweimal wöchentlich. Für Rückfragen zu Einzelstücken schreiben Sie uns gerne jederzeit per E-Mail.</p>",
+            "cta_label": "Frage per E-Mail senden",
+            "cta_url": "mailto:info@antik70.de"
+          }
+        },
+        "news-schrank": {
+          "type": "neuzugang",
+          "settings": {
+            "active": true,
+            "badge": "Neuzugang · Rarität",
+            "date_label": "Neu verfügbar",
+            "title": "Seltene Biedermeier-Vitrine mit Intarsien & Spitzbogen-Versprossung",
+            "body": "<p>Frisch restauriertes Einzelstück aus Obstholz mit ebonisierten Pilastern, feinen Löwen- und Ranken-Intarsien sowie originaler Glasfront. Alle Schlösser und Böden geprüft – Lieferung per Spedition auf Anfrage möglich.</p>",
+            "specs": "Obstholz / Ebonisiert · H 178 × B 96 × T 44 cm · Schellack-Finish",
+            "price_override": "1.890,00 €",
+            "cta_label": "Einzelstück ansehen",
+            "cta_url": "/collections/antike-moebel"
+          }
+        },
+        "news-glaeser": {
+          "type": "meldung",
+          "settings": {
+            "active": true,
+            "badge": "Neu im Shop",
+            "date_label": "Aktuell",
+            "title": "Neue Lieferung alter Lampengläser katalogisiert",
+            "body": "<p>Über 30 originale Opal-, Schuster- und Überfangglasschirme der 1920er bis 1950er Jahre sind frisch eingetroffen und ab sofort einzeln bestellbar.</p>",
+            "cta_label": "Lampengläser entdecken",
+            "cta_url": "/collections/lampenglaeser"
+          }
+        },
+        "news-aktion": {
+          "type": "meldung",
+          "settings": {
+            "active": true,
+            "badge": "Sonderkonditionen",
+            "date_label": "Einzelstücke",
+            "title": "Ausgewählte Möbel & Leuchten zu Sonderkonditionen",
+            "body": "<p>Entdecken Sie besondere Einzelstücke im Online-Shop. Bei Möbeln oder Sonderwünschen zu Glasschirmen fragen Sie vorab gerne per E-Mail nach den individuellen Liefermöglichkeiten.</p>",
+            "cta_label": "Zu den Sonderangeboten",
+            "cta_url": "/collections/raritaeten"
+          }
+        }
+      },
+      "block_order": [
+        "news-urlaub",
+        "news-schrank",
+        "news-glaeser",
+        "news-aktion"
+      ],
+      "settings": {
+        "heading": "Aktuelles, Hinweise & Neuzugänge",
+        "subheading": "Urlaubszeiten, frisch eingetroffene Raritäten und Neuigkeiten aus dem Online-Shop",
+        "show_filters": true
+      }
+    },
+    "featured": {
+      "type": "a70-featured-collection",
+      "settings": {
+        "heading": "Ausgewählte Stücke aus dem Shop",
+        "subheading": "VDE-geprüfte Jugendstil-Leuchten & liebevoll restaurierte Einzelstücke",
+        "products_to_show": 3
+      }
+    },
+    "contact": {
+      "type": "a70-home-contact",
+      "settings": {
+        "kicker": "Persönliche Online-Beratung",
+        "heading": "Fragen zu einem Einzelstück, Wunsch-Glasschirm oder Versand?",
+        "body": "Schreiben Sie uns einfach eine E-Mail – wir beraten Sie unverbindlich zu Maßen, individuellen Glasschirm-Kombinationen oder Speditionslieferungen für antike Möbel.",
+        "mail_subject": "Anfrage an Antik70 Online-Shop"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "assortment",
+    "news",
+    "featured",
+    "contact"
+  ]
+}

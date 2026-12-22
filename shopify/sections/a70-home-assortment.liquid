@@ -1,0 +1,117 @@
+{% comment %}
+  Antik70 Shop Landingpage — Sortiment & Leistungen
+  Combines Lampenwelt, Möbel/Raritäten categories & VDE/Restauration craft strips
+{% endcomment %}
+<section class="a70-section">
+  <div class="a70-section-head">
+    <h2 class="a70-section-title">{{ section.settings.heading }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="a70-section-sub">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <!-- 2x2 Object-Fit Assortment Cards -->
+  <div class="a70-assort-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'category' %}
+        <article class="a70-assort-card" {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.url | default: '/collections/all' }}" class="a70-assort-card__media">
+            {% if block.settings.image %}
+              <img
+                src="{{ block.settings.image | image_url: width: 720 }}"
+                alt="{{ block.settings.title | escape }}"
+                width="720"
+                height="540"
+                loading="lazy"
+              >
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {% endif %}
+            {% if block.settings.badge != blank %}
+              <span class="a70-tag a70-assort-card__badge">{{ block.settings.badge }}</span>
+            {% endif %}
+          </a>
+          <div class="a70-assort-card__body">
+            <h3 class="a70-assort-card__title">
+              <a href="{{ block.settings.url | default: '/collections/all' }}">{{ block.settings.title }}</a>
+            </h3>
+            <p class="a70-assort-card__text">{{ block.settings.description }}</p>
+            <a href="{{ block.settings.url | default: '/collections/all' }}" class="a70-assort-card__link">
+              {{ block.settings.link_label | default: 'Kategorie entdecken' }} &rarr;
+            </a>
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- 2-Column Leistungen / Handwerk Strip -->
+  {% assign has_services = false %}
+  {% for block in section.blocks %}
+    {% if block.type == 'service' %}{% assign has_services = true %}{% endif %}
+  {% endfor %}
+
+  {% if has_services %}
+    <div class="a70-service-strip">
+      {% for block in section.blocks %}
+        {% if block.type == 'service' %}
+          <div class="a70-service-box" {{ block.shopify_attributes }}>
+            {% if block.settings.kicker != blank %}
+              <p class="a70-service-box__kicker">{{ block.settings.kicker }}</p>
+            {% endif %}
+            <h3 class="a70-service-box__title">{{ block.settings.title }}</h3>
+            <p class="a70-service-box__text">{{ block.settings.description }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Antik70 Sortiment & Leistungen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Unser Sortiment & Leistungen"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Unterzeile",
+      "default": "Beleuchtung, historische Gläser, restaurierte Möbel & Einzelstücke"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Sortiment-Kachel",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild (4:3 Object-Fit)" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)", "default": "VDE-geprüft" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Beleuchtung & Zuglampen" },
+        { "type": "textarea", "id": "description", "label": "Beschreibung" },
+        { "type": "text", "id": "link_label", "label": "Link-Text", "default": "Zu den Leuchten" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "Leistung / Handwerk",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Rubrik", "default": "Restauration & Elektrik" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "VDE-geprüfte Neu-Elektrifizierung" },
+        { "type": "textarea", "id": "description", "label": "Beschreibung" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Antik70 Sortiment & Leistungen"
+    }
+  ]
+}
+{% endschema %}

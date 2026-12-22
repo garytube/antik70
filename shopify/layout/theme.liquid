@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'de' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {{ page_title }}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+
+    <style>
+      .a70 {
+        --wine: {{ settings.color_wine | default: '#823b3e' }};
+        --wine-dark: {{ settings.color_wine_dark | default: '#68282d' }};
+        --paper: {{ settings.color_paper | default: '#f8f4e9' }};
+        --ink: {{ settings.color_ink | default: '#302c28' }};
+        --muted: {{ settings.color_muted | default: '#69615a' }};
+        --rule: {{ settings.color_rule | default: '#d9cfbe' }};
+        --shell-max: {{ settings.shell_max_width | default: 1200 }}px;
+        --font-serif: {{ settings.font_heading.family | default: 'Playfair Display' }}, Georgia, 'Times New Roman', serif;
+        --font-sans: {{ settings.font_body.family | default: 'Source Sans Pro' }}, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+
+    {{ 'a70-theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+
+  <body class="a70{% if settings.show_heritage_pattern %} a70--pattern{% endif %}">
+    <div class="a70-frame-wrap">
+      <div class="a70-shell">
+        {% section 'a70-header' %}
+
+        <main id="MainContent" role="main">
+          {{ content_for_layout }}
+        </main>
+
+        {% section 'a70-footer' %}
+      </div>
+    </div>
+
+    <!-- Slide-over Mini Cart Drawer -->
+    <div class="a70-drawer-backdrop" data-a70-cart-drawer aria-hidden="true">
+      <aside class="a70-drawer" aria-label="Warenkorb">
+        <div class="a70-drawer__head">
+          <h2 class="a70-drawer__title">Warenkorb</h2>
+          <button type="button" class="a70-close-btn" data-a70-cart-close aria-label="Schließen">&times;</button>
+        </div>
+        <div class="a70-drawer__body" data-a70-cart-items>
+          {% if cart.item_count == 0 %}
+            <p style="color:var(--muted);margin:8px 0;">Ihr Warenkorb ist derzeit leer.</p>
+          {% else %}
+            {% for item in cart.items %}
+              <div class="a70-cart-item">
+                {% if item.image %}
+                  <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product.title | escape }}" loading="lazy">
+                {% endif %}
+                <div>
+                  <div style="font-family:var(--font-serif);font-weight:600;font-size:15px;line-height:1.3;">
+                    {{ item.product.title }}
+                  </div>
+                  {% unless item.product.has_only_default_variant %}
+                    <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">{{ item.variant.title }}</div>
+                  {% endunless %}
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:13.5px;">
+                    <span style="color:var(--muted);">Menge: {{ item.quantity }}</span>
+                    <strong class="a70-num">{{ item.final_line_price | money }}</strong>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div class="a70-drawer__foot">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:15px;">
+            <span>Zwischensumme</span>
+            <strong class="a70-num" style="font-size:19px;" data-a70-cart-total>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="a70-tax-note">inkl. 19 % MwSt., zzgl. Versandkosten (wird im Checkout berechnet)</p>
+          <a href="{{ routes.cart_url }}" class="a70-btn-primary">Zum Warenkorb &amp; Kasse</a>
+        </div>
+      </aside>
+    </div>
+
+    <script src="{{ 'a70-product.js' | asset_url }}" defer></script>
+  </body>
+</html>

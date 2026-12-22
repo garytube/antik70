@@ -1,0 +1,83 @@
+{% comment %}
+  Antik70 Related Products / Accessories Section
+  Uses Shopify Product Recommendations API with collection fallback
+  Renders detail-rich cards in a 3-column object-fit grid
+{% endcomment %}
+<section
+  class="a70-section"
+  data-a70-recommendations
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+>
+  <div class="a70-section-head">
+    <h2 class="a70-section-title">{{ section.settings.heading }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="a70-section-sub">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <div class="a70-card-grid">
+    {%- assign shown = 0 -%}
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      {% for rec_product in recommendations.products limit: section.settings.products_to_show %}
+        {% render 'a70-product-card', card_product: rec_product %}
+        {%- assign shown = shown | plus: 1 -%}
+      {% endfor %}
+    {% else %}
+      {% assign fallback_collection = collection | default: product.collections.first | default: collections.all %}
+      {% for rel_product in fallback_collection.products %}
+        {% if rel_product.id != product.id and shown < section.settings.products_to_show %}
+          {% render 'a70-product-card', card_product: rel_product %}
+          {%- assign shown = shown | plus: 1 -%}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  (function () {
+    const container = document.querySelector('[data-a70-recommendations]');
+    if (!container || !window.Shopify) return;
+    const url = container.dataset.url;
+    if (!url) return;
+    fetch(url)
+      .then((res) => res.text())
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const updated = doc.querySelector('[data-a70-recommendations]');
+        if (updated && updated.querySelector('.a70-card')) {
+          container.innerHTML = updated.innerHTML;
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Antik70 Empfohlenes Zubehör",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Empfohlenes Zubehör & Passende Leuchten"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Unterzeile",
+      "default": "Handverlesen aus unserem Online-Sortiment"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Anzahl Produkte",
+      "min": 3,
+      "max": 6,
+      "step": 3,
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

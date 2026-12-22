@@ -1,0 +1,111 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Antik70 Atelier",
+    "theme_version": "1.0.0",
+    "theme_author": "Antik70",
+    "theme_documentation_url": "https://antik70.de",
+    "theme_support_url": "mailto:info@antik70.de"
+  },
+  {
+    "name": "Farben (.a70 Palette)",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_wine",
+        "label": "Primärfarbe (--wine)",
+        "default": "#823b3e"
+      },
+      {
+        "type": "color",
+        "id": "color_wine_dark",
+        "label": "Primärfarbe Dunkel (--wine-dark)",
+        "default": "#68282d"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Papier / Hintergrund (--paper)",
+        "default": "#f8f4e9"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Textfarbe (--ink)",
+        "default": "#302c28"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Sekundärtext (--muted)",
+        "default": "#69615a"
+      },
+      {
+        "type": "color",
+        "id": "color_rule",
+        "label": "Linien & Rahmen (--rule)",
+        "default": "#d9cfbe"
+      }
+    ]
+  },
+  {
+    "name": "Layout & Typografie",
+    "settings": [
+      {
+        "type": "range",
+        "id": "shell_max_width",
+        "label": "Maximale Shop-Breite (Boxed Layout)",
+        "min": 1040,
+        "max": 1320,
+        "step": 20,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "checkbox",
+        "id": "show_heritage_pattern",
+        "label": "Dezentes Antik70-Hintergrundmuster anzeigen",
+        "default": true
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Überschriften (Serif)",
+        "default": "playfair_display_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Fließtext (Sans-Serif)",
+        "default": "source_sans_pro_n4"
+      }
+    ]
+  },
+  {
+    "name": "Online-Shop & Kontakt",
+    "settings": [
+      {
+        "type": "text",
+        "id": "utility_note",
+        "label": "Hinweis in der Kopfleiste (optional)",
+        "default": "VDE-geprüfte Leuchten & ausgesuchte Einzelstücke · Online-Fachhandel"
+      },
+      {
+        "type": "text",
+        "id": "store_email",
+        "label": "Kontakt-E-Mail",
+        "default": "info@antik70.de"
+      },
+      {
+        "type": "url",
+        "id": "landing_page_url",
+        "label": "Link zur Landingpage"
+      },
+      {
+        "type": "url",
+        "id": "shipping_policy_url",
+        "label": "Link zu Zahlarten & Versandkosten"
+      }
+    ]
+  }
+]

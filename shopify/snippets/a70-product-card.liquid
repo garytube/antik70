@@ -1,0 +1,113 @@
+{% comment %}
+  Antik70 Detail-Rich Product Card Snippet
+  - Strict 4:3 object-fit image frame aligned cleanly into any grid
+  - Displays category, SKU, subtitle, 3 key technical specs via metafields, VAT/shipping & quick add
+  Usage: {% render 'a70-product-card', card_product: product %}
+{% endcomment %}
+{%- liquid
+  assign variant = card_product.selected_or_first_available_variant
+  assign mf = card_product.metafields.antik70
+  assign badge_label = mf.stil | default: mf.badge | default: card_product.type
+  assign delivery_label = mf.lieferzeit | default: 'Lieferzeit 1–2 Tage'
+  assign material_val = mf.material | default: mf.lampengestell
+  assign dims_val = mf.masse | default: mf.hoehe
+  assign socket_val = mf.fassung | default: mf.glasschirme
+-%}
+<article class="a70-card">
+  <a href="{{ card_product.url }}" class="a70-card__media" aria-label="{{ card_product.title | escape }}">
+    {% if card_product.featured_media %}
+      <img
+        class="a70-card__img"
+        src="{{ card_product.featured_media | image_url: width: 720 }}"
+        alt="{{ card_product.featured_media.alt | default: card_product.title | escape }}"
+        width="720"
+        height="540"
+        loading="lazy"
+      >
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'a70-card__img' }}
+    {% endif %}
+
+    <div class="a70-card__badges">
+      {% if badge_label != blank %}
+        <span class="a70-tag">{{ badge_label }}</span>
+      {% else %}
+        <span></span>
+      {% endif %}
+
+      {% if card_product.available %}
+        <span class="a70-card__stock-pill">
+          <span class="a70-card__stock-dot" aria-hidden="true"></span>
+          Auf Lager
+        </span>
+      {% else %}
+        <span class="a70-tag a70-tag--wine">Verkauft</span>
+      {% endif %}
+    </div>
+  </a>
+
+  <div class="a70-card__body">
+    <div class="a70-card__meta">
+      <span class="a70-card__cat">{{ card_product.type | default: 'Beleuchtung' }}</span>
+      {% if variant.sku != blank %}
+        <span class="a70-card__sku">Art.-Nr. {{ variant.sku }}</span>
+      {% endif %}
+    </div>
+
+    <h3 class="a70-card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h3>
+
+    {% if mf.kurzbeschreibung != blank %}
+      <p class="a70-card__desc">{{ mf.kurzbeschreibung }}</p>
+    {% elsif card_product.description != blank %}
+      <p class="a70-card__desc">{{ card_product.description | strip_html | truncate: 92 }}</p>
+    {% endif %}
+
+    {% if material_val != blank or dims_val != blank or socket_val != blank %}
+      <dl class="a70-card__specs">
+        {% if material_val != blank %}
+          <div class="a70-card__spec-row">
+            <dt>Material</dt>
+            <dd>{{ material_val }}</dd>
+          </div>
+        {% endif %}
+        {% if dims_val != blank %}
+          <div class="a70-card__spec-row">
+            <dt>Maße / Höhe</dt>
+            <dd class="a70-num">{{ dims_val }}</dd>
+          </div>
+        {% endif %}
+        {% if socket_val != blank %}
+          <div class="a70-card__spec-row">
+            <dt>Fassung / Glas</dt>
+            <dd class="a70-num">{{ socket_val }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+
+    <div class="a70-card__footer">
+      <div class="a70-card__price-wrap">
+        <span class="a70-card__price a70-num">{{ card_product.price | money }}</span>
+        <span class="a70-card__delivery">{{ delivery_label }}</span>
+      </div>
+      <p class="a70-card__tax">inkl. 19 % MwSt., zzgl. Versandkosten</p>
+
+      <div class="a70-card__actions">
+        {% if card_product.available %}
+          <form method="post" action="{{ routes.cart_add_url }}" data-a70-add-form>
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="a70-card__btn-cart" style="width:100%;">
+              In den Warenkorb
+            </button>
+          </form>
+        {% else %}
+          <a href="{{ card_product.url }}" class="a70-card__btn-more" style="width:100%;">Anfragen</a>
+        {% endif %}
+        <a href="{{ card_product.url }}" class="a70-card__btn-more">Details</a>
+      </div>
+    </div>
+  </div>
+</article>

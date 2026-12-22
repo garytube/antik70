@@ -1,0 +1,57 @@
+{% comment %}
+  Antik70 Online Consultation Band (adapted from landing page contact CTA, online-only)
+{% endcomment %}
+<section class="a70-section">
+  <div class="a70-contact-band">
+    <div>
+      <p class="a70-contact-band__kicker">{{ section.settings.kicker }}</p>
+      <h2 class="a70-contact-band__title">{{ section.settings.heading }}</h2>
+      <p class="a70-contact-band__text">{{ section.settings.body }}</p>
+    </div>
+    <div class="a70-contact-band__actions">
+      <a
+        href="mailto:{{ settings.store_email | default: 'info@antik70.de' }}?subject={{ section.settings.mail_subject | url_encode }}"
+        class="a70-btn-primary"
+      >
+        {{ settings.store_email | default: 'info@antik70.de' }} &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Antik70 Online-Beratung",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Persönliche Online-Beratung"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Fragen zu einem Einzelstück, Wunsch-Glasschirm oder Versand?"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Text",
+      "default": "Schreiben Sie uns einfach eine E-Mail – wir beraten Sie unverbindlich zu Maßen, individuellen Glasschirm-Kombinationen oder Speditionslieferungen für antike Möbel."
+    },
+    {
+      "type": "text",
+      "id": "mail_subject",
+      "label": "E-Mail Betreff",
+      "default": "Anfrage an Antik70 Online-Shop"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Antik70 Online-Beratung"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,93 @@
+<header class="a70-header">
+  <!-- Slim Online Utility Bar -->
+  <div class="a70-utility">
+    <div class="a70-utility__info">
+      {% if settings.utility_note != blank %}
+        <span>{{ settings.utility_note }}</span>
+      {% endif %}
+    </div>
+    <div class="a70-utility__actions">
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="a70-utility__link">Ihr Konto</a>
+      {% endif %}
+      <a href="mailto:{{ settings.store_email | default: 'info@antik70.de' }}" class="a70-utility__link">Beratung</a>
+      <a href="{{ routes.cart_url }}" class="a70-utility__link">Zur Kasse</a>
+    </div>
+  </div>
+
+  <!-- Main Brand & Search Row -->
+  <div class="a70-header-main">
+    <a href="{{ routes.root_url }}" class="a70-logo-link" aria-label="{{ shop.name | default: 'Antik70' }} Startseite">
+      {% render 'a70-logo' %}
+    </a>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="a70-search">
+      <input type="hidden" name="type" value="product">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="Suche nach Lampen, Gläsern, Art.-Nr. …"
+        class="a70-search__input"
+        aria-label="Shop durchsuchen"
+      >
+      <button type="submit" class="a70-search__btn" aria-label="Suchen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </button>
+    </form>
+
+    <div class="a70-header-tools">
+      {% if settings.landing_page_url != blank %}
+        <a href="{{ settings.landing_page_url }}" class="a70-home-pill">Zur Startseite</a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" class="a70-cart-btn" data-a70-cart-open aria-label="Warenkorb öffnen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Warenkorb</span>
+        <span class="a70-cart-count a70-num" data-a70-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Primary Category Bar (Old-Shop Dark Strip Refined) -->
+  <nav class="a70-catnav" aria-label="Hauptkategorien">
+    <ul class="a70-catnav__list">
+      {% if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 %}
+        {% for link in linklists[section.settings.menu].links %}
+          <li>
+            <a href="{{ link.url }}" class="a70-catnav__link{% if link.active %} is-active{% endif %}">
+              {{ link.title }}
+            </a>
+          </li>
+        {% endfor %}
+      {% else %}
+        <li><a href="/collections/antike-moebel" class="a70-catnav__link">Antike Möbel</a></li>
+        <li><a href="/collections/ausgesuchte-einzelstuecke" class="a70-catnav__link">Ausgesuchte Einzelstücke</a></li>
+        <li><a href="/collections/beleuchtung" class="a70-catnav__link is-active">Beleuchtung</a></li>
+        <li><a href="/collections/lampenglaeser" class="a70-catnav__link">Lampengläser</a></li>
+        <li><a href="/collections/raritaeten" class="a70-catnav__link">Raritäten</a></li>
+        <li><a href="/collections/tisch-und-wohndekoration" class="a70-catnav__link">Tisch &amp; Wohndekoration</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Antik70 Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Kategorien-Navigation",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

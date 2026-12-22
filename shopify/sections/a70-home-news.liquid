@@ -1,0 +1,222 @@
+{% comment %}
+  Antik70 Shop Landingpage — Aktuelles, Hinweise & Neuzugänge (Flexible News Field)
+  Placed directly below Sortiment & Leistungen.
+  Supports 3 Shopify OS 2.0 block types:
+    - hinweis:   Betriebsferien / Urlaub / Versandhinweise (pinned callout style)
+    - neuzugang: Neu eingetroffenes seltenes Stück / Schrank (with optional Shopify Product picker & specs)
+    - meldung:   Allgemeine News, Aktionen, neue Lampenglas-Lieferungen
+{% endcomment %}
+<section class="a70-section a70-news-section" id="aktuelles">
+  <div class="a70-section-head a70-news-head">
+    <div>
+      <h2 class="a70-section-title">{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="a70-section-sub" style="margin-top:3px;">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_filters %}
+      <div class="a70-news-filters" role="tablist" aria-label="Neuigkeiten filtern" data-a70-news-filters>
+        <button type="button" class="a70-filter-pill is-active" data-news-filter="all">Alle</button>
+        <button type="button" class="a70-filter-pill" data-news-filter="hinweis">Hinweise &amp; Urlaub</button>
+        <button type="button" class="a70-filter-pill" data-news-filter="neuzugang">Neuzugänge</button>
+        <button type="button" class="a70-filter-pill" data-news-filter="meldung">Meldungen</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Pinned Notices (Urlaub / Betriebsferien / Versandhinweis) -->
+  <div class="a70-news-notices">
+    {% for block in section.blocks %}
+      {% if block.type == 'hinweis' and block.settings.active %}
+        <article class="a70-notice-card" data-news-item="hinweis" {{ block.shopify_attributes }}>
+          <div class="a70-notice-card__meta">
+            <span class="a70-tag a70-tag--wine">{{ block.settings.badge | default: 'Hinweis' }}</span>
+            {% if block.settings.date_label != blank %}
+              <span class="a70-news-date a70-num">{{ block.settings.date_label }}</span>
+            {% endif %}
+          </div>
+          <h3 class="a70-notice-card__title">{{ block.settings.title }}</h3>
+          <div class="a70-notice-card__body">{{ block.settings.body }}</div>
+          {% if block.settings.cta_label != blank and block.settings.cta_url != blank %}
+            <a href="{{ block.settings.cta_url }}" class="a70-assort-card__link" style="margin-top:8px;">
+              {{ block.settings.cta_label }} &rarr;
+            </a>
+          {% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Featured New Arrivals (e.g. Seltener Schrank) & General News Cards -->
+  <div class="a70-news-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'neuzugang' and block.settings.active %}
+        {%- liquid
+          assign linked_product = block.settings.product
+          assign item_title = block.settings.title | default: linked_product.title
+          assign item_url = block.settings.cta_url | default: linked_product.url | default: '/collections/ausgesuchte-einzelstuecke'
+          assign item_img = block.settings.image | default: linked_product.featured_media
+          assign item_price = block.settings.price_override
+          if item_price == blank and linked_product != blank
+            assign item_price = linked_product.price | money
+          endif
+        -%}
+        <article class="a70-news-feature" data-news-item="neuzugang" {{ block.shopify_attributes }}>
+          <a href="{{ item_url }}" class="a70-news-feature__media">
+            {% if item_img %}
+              <img
+                src="{{ item_img | image_url: width: 720 }}"
+                alt="{{ item_title | escape }}"
+                width="720"
+                height="540"
+                loading="lazy"
+              >
+            {% else %}
+              {{ 'product-2' | placeholder_svg_tag }}
+            {% endif %}
+            <span class="a70-tag a70-tag--wine a70-assort-card__badge">{{ block.settings.badge | default: 'Neuzugang · Rarität' }}</span>
+          </a>
+
+          <div class="a70-news-feature__body">
+            <div class="a70-notice-card__meta">
+              <span class="a70-card__cat">Neu im Sortiment</span>
+              {% if block.settings.date_label != blank %}
+                <span class="a70-news-date a70-num">{{ block.settings.date_label }}</span>
+              {% endif %}
+            </div>
+
+            <h3 class="a70-news-feature__title">
+              <a href="{{ item_url }}">{{ item_title }}</a>
+            </h3>
+
+            <div class="a70-news-feature__text">{{ block.settings.body }}</div>
+
+            {% if block.settings.specs != blank %}
+              <p class="a70-news-feature__specs a70-num">{{ block.settings.specs }}</p>
+            {% endif %}
+
+            <div class="a70-news-feature__foot">
+              {% if item_price != blank %}
+                <div>
+                  <span class="a70-card__price a70-num">{{ item_price }}</span>
+                  <span class="a70-card__tax" style="display:block;margin-top:2px;">inkl. 19 % MwSt., zzgl. Versand</span>
+                </div>
+              {% endif %}
+              <a href="{{ item_url }}" class="a70-btn-primary" style="min-height:40px;padding:8px 16px;font-size:13.5px;">
+                {{ block.settings.cta_label | default: 'Einzelstück ansehen' }} &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+      {% elsif block.type == 'meldung' and block.settings.active %}
+        <article class="a70-news-card" data-news-item="meldung" {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            <a href="{{ block.settings.cta_url | default: '#' }}" class="a70-news-card__media">
+              <img
+                src="{{ block.settings.image | image_url: width: 640 }}"
+                alt="{{ block.settings.title | escape }}"
+                width="640"
+                height="480"
+                loading="lazy"
+              >
+            </a>
+          {% endif %}
+          <div class="a70-news-card__body">
+            <div class="a70-notice-card__meta">
+              <span class="a70-tag">{{ block.settings.badge | default: 'Aktuelles' }}</span>
+              {% if block.settings.date_label != blank %}
+                <span class="a70-news-date a70-num">{{ block.settings.date_label }}</span>
+              {% endif %}
+            </div>
+            <h3 class="a70-news-card__title">{{ block.settings.title }}</h3>
+            <div class="a70-news-card__text">{{ block.settings.body }}</div>
+            {% if block.settings.cta_label != blank %}
+              <a href="{{ block.settings.cta_url | default: '/collections/all' }}" class="a70-assort-card__link" style="margin-top:auto;">
+                {{ block.settings.cta_label }} &rarr;
+              </a>
+            {% endif %}
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Antik70 Aktuelles & News",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Aktuelles, Hinweise & Neuzugänge"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Unterzeile",
+      "default": "Urlaubszeiten, frisch eingetroffene Raritäten und Neuigkeiten aus dem Online-Shop"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Filter-Tabs (Alle / Hinweise / Neuzugänge / Meldungen) anzeigen",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hinweis",
+      "name": "Hinweis / Urlaub",
+      "settings": [
+        { "type": "checkbox", "id": "active", "label": "Eintrag aktiv / sichtbar", "default": true },
+        { "type": "text", "id": "badge", "label": "Etikett", "default": "Urlaub & Versandhinweis" },
+        { "type": "text", "id": "date_label", "label": "Zeitraum / Datum", "default": "14.07. – 02.08.2026" },
+        { "type": "text", "id": "title", "label": "Überschrift", "default": "Betriebsferien – Bestellungen werden 2× wöchentlich versendet" },
+        { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Unser Online-Shop bleibt durchgehend geöffnet. Während unserer Betriebsferien bearbeiten und versenden wir Ihre Bestellungen zweimal wöchentlich. Bei dringenden Fragen erreichen Sie uns jederzeit per E-Mail.</p>" },
+        { "type": "text", "id": "cta_label", "label": "Link-Text (optional)" },
+        { "type": "url", "id": "cta_url", "label": "Link (optional)" }
+      ]
+    },
+    {
+      "type": "neuzugang",
+      "name": "Neuzugang / Rarität",
+      "settings": [
+        { "type": "checkbox", "id": "active", "label": "Eintrag aktiv / sichtbar", "default": true },
+        { "type": "product", "id": "product", "label": "Shopify-Produkt verknüpfen (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Eigenes Bild (überschreibt Produktbild)" },
+        { "type": "text", "id": "badge", "label": "Etikett", "default": "Neuzugang · Rarität" },
+        { "type": "text", "id": "date_label", "label": "Datum / Hinweis", "default": "Neu verfügbar" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Seltene Biedermeier-Vitrine mit Intarsien & Spitzbogen-Versprossung" },
+        { "type": "richtext", "id": "body", "label": "Beschreibung", "default": "<p>Frisch restauriertes Einzelstück mit feinen Löwen- und Ranken-Intarsien, ebonisierten Pilastern und originaler Glasfront. Auf Anfrage per Spedition lieferbar.</p>" },
+        { "type": "text", "id": "specs", "label": "Kurzdaten (z. B. Maße & Holzart)", "default": "Obstholz / Ebonisiert · H 178 × B 96 × T 44 cm · Schellack-Finish" },
+        { "type": "text", "id": "price_override", "label": "Preis-Anzeige (optional, z. B. 1.890,00 €)" },
+        { "type": "text", "id": "cta_label", "label": "Button-Text", "default": "Einzelstück ansehen" },
+        { "type": "url", "id": "cta_url", "label": "Link (optional)" }
+      ]
+    },
+    {
+      "type": "meldung",
+      "name": "Allgemeine News-Meldung",
+      "settings": [
+        { "type": "checkbox", "id": "active", "label": "Eintrag aktiv / sichtbar", "default": true },
+        { "type": "image_picker", "id": "image", "label": "Bild (optional)" },
+        { "type": "text", "id": "badge", "label": "Etikett", "default": "Neu im Shop" },
+        { "type": "text", "id": "date_label", "label": "Datum", "default": "Dezember 2026" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Neue Auswahl alter Lampengläser online" },
+        { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Über 30 originale Opal- und Überfangglasschirme der 1920er bis 1950er Jahre sind frisch fotografiert und im Shop verfügbar.</p>" },
+        { "type": "text", "id": "cta_label", "label": "Link-Text", "default": "Lampengläser ansehen" },
+        { "type": "url", "id": "cta_url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Antik70 Aktuelles & News"
+    }
+  ]
+}
+{% endschema %}
